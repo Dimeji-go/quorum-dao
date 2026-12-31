@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-vote-for: var(--vote-for);
+  --color-vote-for-soft: var(--vote-for-soft);
+  --color-vote-against: var(--vote-against);
+  --color-vote-against-soft: var(--vote-against-soft);
+  --color-vote-abstain: var(--vote-abstain);
+  --color-vote-abstain-soft: var(--vote-abstain-soft);
+  --color-status-active: var(--status-active);
+  --color-status-active-soft: var(--status-active-soft);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-soft: var(--status-pending-soft);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #f6f5f1;
+  --foreground: #14171a;
+  --card: #ffffff;
+  --card-foreground: #14171a;
+  --popover: #ffffff;
+  --popover-foreground: #14171a;
+  --primary: #14181f;
+  --primary-foreground: #fafaf8;
+  --secondary: #edeae3;
+  --secondary-foreground: #22262b;
+  --muted: #f0ede7;
+  --muted-foreground: #5c626a;
+  --accent: #ece9e1;
+  --accent-foreground: #14171a;
+  --destructive: #b42c2c;
+  --destructive-foreground: #ffffff;
+  --border: #e2dfd7;
+  --input: #d8d4ca;
+  --ring: #14181f;
+
+  --vote-for: #0d7a55;
+  --vote-for-soft: #e7f5ef;
+  --vote-against: #b42c2c;
+  --vote-against-soft: #fcecec;
+  --vote-abstain: #656e78;
+  --vote-abstain-soft: #eff0f1;
+  --status-active: #1d4ed8;
+  --status-active-soft: #ebf2ff;
+  --status-pending: #9a6006;
+  --status-pending-soft: #fcf3e1;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle ledger prose styles for markdown proposal descriptions */
+.proposal-prose {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--foreground);
+}
+.proposal-prose h1,
+.proposal-prose h2,
+.proposal-prose h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+.proposal-prose h1 { font-size: 1.25rem; }
+.proposal-prose h2 { font-size: 1.1rem; }
+.proposal-prose h3 { font-size: 1rem; }
+.proposal-prose p { margin-bottom: 0.85rem; }
+.proposal-prose ul,
+.proposal-prose ol {
+  margin: 0.5rem 0 0.85rem 1.25rem;
+  list-style: revert;
+}
+.proposal-prose li { margin-bottom: 0.25rem; }
+.proposal-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--muted);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+.proposal-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background: var(--primary);
+  color: #f3f4f6;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin: 0.85rem 0;
+}
+.proposal-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.proposal-prose a {
+  color: var(--status-active);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.proposal-prose blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 0.9rem;
+  color: var(--muted-foreground);
+  margin: 0.85rem 0;
+}
+.proposal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.875rem;
+}
+.proposal-prose th,
+.proposal-prose td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+.proposal-prose th {
+  background: var(--muted);
+  font-weight: 600;
+}
